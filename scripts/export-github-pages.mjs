@@ -30,6 +30,8 @@ try {
     await writeFile(target, html);
   }
 
+  // Keep legacy routes and their assets available alongside the current site.
+  await cp(new URL("../site/", import.meta.url), output, { recursive: true });
   await writeFile(new URL("CNAME", output), "it-therapy.ru\n");
   await writeFile(new URL(".nojekyll", output), "");
   await cp(new URL("index.html", output), new URL("404.html", output));
